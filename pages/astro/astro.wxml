@@ -1,0 +1,85 @@
+<view class="page">
+  <!-- 未输入 -->
+  <view class="empty" wx:if="{{!astro}}">
+    <text class="empty-emoji">⭐</text>
+    <text class="empty-text">输入生辰，绘制你的星盘</text>
+    <view class="form">
+      <view class="form-item">
+        <text class="label">出生日期</text>
+        <picker mode="date" value="{{birthday}}" start="1940-01-01" end="2025-12-31" bindchange="onBirthdayChange">
+          <view class="picker {{!birthday ? 'placeholder' : ''}}">{{birthday || '选择出生日期'}}</view>
+        </picker>
+      </view>
+      <button class="btn" bindtap="generateAstro" disabled="{{!birthday}}">绘制星盘</button>
+    </view>
+  </view>
+
+  <!-- 星盘结果 -->
+  <view class="content" wx:if="{{astro}}">
+    <!-- 星盘图 -->
+    <view class="chart">
+      <view class="chart-ring outer"></view>
+      <view class="chart-ring inner"></view>
+      <view class="chart-center">
+        <text class="chart-emoji">{{zodiacList[astro.sunSign].emoji}}</text>
+      </view>
+      <!-- 三角连线 -->
+      <view class="chart-node sun" style="top:10%;left:50%;transform:translateX(-50%)">
+        <view class="node-dot sun-dot"></view>
+        <text class="node-label">太阳</text>
+        <text class="node-sign">{{zodiacList[astro.sunSign].name}}</text>
+      </view>
+      <view class="chart-node moon" style="top:55%;left:10%">
+        <view class="node-dot moon-dot"></view>
+        <text class="node-label">月亮</text>
+        <text class="node-sign">{{zodiacList[astro.moonSign].name}}</text>
+      </view>
+      <view class="chart-node asc" style="top:55%;right:10%">
+        <view class="node-dot asc-dot"></view>
+        <text class="node-label">上升</text>
+        <text class="node-sign">{{zodiacList[astro.ascSign].name}}</text>
+      </view>
+    </view>
+
+    <!-- 基本信息 -->
+    <view class="info-row">
+      <view class="info-item">
+        <text class="info-label">元素</text>
+        <text class="info-val">{{astro.element}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">守护星</text>
+        <text class="info-val">{{astro.guardian}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">幸运石</text>
+        <text class="info-val">{{astro.stone}}</text>
+      </view>
+    </view>
+
+    <!-- 详解 -->
+    <view class="detail-card">
+      <view class="detail-header">
+        <text class="detail-emoji">☀️</text>
+        <text class="detail-title">太阳 · {{zodiacList[astro.sunSign].name}}</text>
+      </view>
+      <text class="detail-text">{{astro.sunDesc}}</text>
+    </view>
+    <view class="detail-card">
+      <view class="detail-header">
+        <text class="detail-emoji">🌙</text>
+        <text class="detail-title">月亮 · {{zodiacList[astro.moonSign].name}}</text>
+      </view>
+      <text class="detail-text">{{astro.moonDesc}}</text>
+    </view>
+    <view class="detail-card">
+      <view class="detail-header">
+        <text class="detail-emoji">🌅</text>
+        <text class="detail-title">上升 · {{zodiacList[astro.ascSign].name}}</text>
+      </view>
+      <text class="detail-text">{{astro.ascDesc}}</text>
+    </view>
+
+    <button class="btn-retry" bindtap="reset">重新绘制</button>
+  </view>
+</view>

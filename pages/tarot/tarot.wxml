@@ -1,0 +1,76 @@
+<view class="page">
+  <!-- 选择话题 -->
+  <view class="topic-section" wx:if="{{!result}}">
+    <text class="topic-title">🃏 选择占卜话题</text>
+    <view class="topic-list">
+      <view class="topic-card {{selectedTopic === 'love' ? 'active' : ''}}" bindtap="selectTopic" data-topic="love">
+        <text class="topic-emoji">💕</text>
+        <text class="topic-name">爱情</text>
+        <text class="topic-desc">感情走向与缘分</text>
+      </view>
+      <view class="topic-card {{selectedTopic === 'career' ? 'active' : ''}}" bindtap="selectTopic" data-topic="career">
+        <text class="topic-emoji">💼</text>
+        <text class="topic-name">事业</text>
+        <text class="topic-desc">职场发展与机遇</text>
+      </view>
+      <view class="topic-card {{selectedTopic === 'wealth' ? 'active' : ''}}" bindtap="selectTopic" data-topic="wealth">
+        <text class="topic-emoji">💰</text>
+        <text class="topic-name">财运</text>
+        <text class="topic-desc">金钱走向与投资</text>
+      </view>
+      <view class="topic-card {{selectedTopic === 'general' ? 'active' : ''}}" bindtap="selectTopic" data-topic="general">
+        <text class="topic-emoji">🌟</text>
+        <text class="topic-name">综合</text>
+        <text class="topic-desc">整体运势指引</text>
+      </view>
+    </view>
+    <button class="btn-draw" bindtap="drawCards" disabled="{{!selectedTopic}}">抽牌占卜</button>
+  </view>
+
+  <!-- 抽牌动画 -->
+  <view class="draw-section" wx:if="{{drawing}}">
+    <text class="draw-text">正在洗牌...</text>
+    <view class="cards-spread">
+      <view class="card-flip flip-1"></view>
+      <view class="card-flip flip-2"></view>
+      <view class="card-flip flip-3"></view>
+    </view>
+  </view>
+
+  <!-- 结果展示 -->
+  <view class="result-section" wx:if="{{result}}">
+    <text class="result-topic">{{result.topic}}占卜</text>
+
+    <!-- 三张牌 -->
+    <view class="cards-row">
+      <view class="tarot-card" wx:for="{{result.cards}}" wx:key="id">
+        <view class="card-inner {{item.isReversed ? 'reversed' : ''}}">
+          <text class="card-pos">{{item.position}}</text>
+          <text class="card-name">{{item.name}}</text>
+          <text class="card-status">{{item.isReversed ? '逆位' : '正位'}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 解读 -->
+    <view class="card-detail" wx:for="{{result.cards}}" wx:key="id">
+      <view class="detail-header">
+        <text class="detail-pos">{{item.position}}</text>
+        <text class="detail-name">{{item.name}} · {{item.isReversed ? '逆位' : '正位'}}</text>
+      </view>
+      <text class="detail-mean">{{item.isReversed ? item.reverse : item.upright}}</text>
+      <view class="detail-advice">
+        <text class="advice-label">💡 建议</text>
+        <text class="advice-text">{{item.advice}}</text>
+      </view>
+    </view>
+
+    <!-- 总结 -->
+    <view class="summary-card">
+      <text class="summary-title">🔮 综合解读</text>
+      <text class="summary-text">{{result.summary}}</text>
+    </view>
+
+    <button class="btn-redo" bindtap="redo">重新占卜</button>
+  </view>
+</view>

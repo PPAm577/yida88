@@ -1,0 +1,132 @@
+<view class="page">
+  <!-- 星座选择区 -->
+  <view class="zodiac-bar">
+    <scroll-view scroll-x class="zodiac-scroll">
+      <view class="zodiac-item {{selectedZodiac === index ? 'active' : ''}}" wx:for="{{zodiacList}}" wx:key="index" bindtap="selectZodiac" data-idx="{{index}}">
+        <text class="zodiac-emoji">{{item.emoji}}</text>
+        <text class="zodiac-name">{{item.name}}</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 运势内容 -->
+  <view class="content">
+    <!-- 运势头部 -->
+    <view class="fortune-header">
+      <view class="fortune-sign">
+        <text class="sign-emoji">{{zodiacList[selectedZodiac].emoji}}</text>
+        <view class="sign-info">
+          <text class="sign-name">{{zodiacList[selectedZodiac].name}}</text>
+          <text class="sign-date">{{zodiacList[selectedZodiac].date}}</text>
+        </view>
+      </view>
+      <view class="fortune-tabs">
+        <view class="tab {{fortuneTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-tab="0">今日</view>
+        <view class="tab {{fortuneTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">明日</view>
+        <view class="tab {{fortuneTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-tab="2">本周</view>
+      </view>
+    </view>
+
+    <!-- 综合指数 -->
+    <view class="score-card">
+      <view class="score-ring">
+        <view class="score-circle" style="background: conic-gradient(#b8a9ff {{fortune.overall * 3.6}}deg, rgba(255,255,255,0.06) {{fortune.overall * 3.6}}deg)">
+          <view class="score-inner">
+            <text class="score-num">{{fortune.overall}}</text>
+            <text class="score-label">综合</text>
+          </view>
+        </view>
+      </view>
+      <view class="score-bars">
+        <view class="bar-item">
+          <text class="bar-label">💕 感情</text>
+          <view class="bar-track"><view class="bar-fill love" style="width:{{fortune.love}}%"></view></view>
+          <text class="bar-val">{{fortune.love}}</text>
+        </view>
+        <view class="bar-item">
+          <text class="bar-label">💼 事业</text>
+          <view class="bar-track"><view class="bar-fill career" style="width:{{fortune.career}}%"></view></view>
+          <text class="bar-val">{{fortune.career}}</text>
+        </view>
+        <view class="bar-item">
+          <text class="bar-label">💰 财运</text>
+          <view class="bar-track"><view class="bar-fill wealth" style="width:{{fortune.wealth}}%"></view></view>
+          <text class="bar-val">{{fortune.wealth}}</text>
+        </view>
+        <view class="bar-item">
+          <text class="bar-label">💪 健康</text>
+          <view class="bar-track"><view class="bar-fill health" style="width:{{fortune.health}}%"></view></view>
+          <text class="bar-val">{{fortune.health}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 幸运信息 -->
+    <view class="lucky-row">
+      <view class="lucky-item">
+        <text class="lucky-label">🔢 幸运数字</text>
+        <text class="lucky-val">{{fortune.luckyNumbers[0]}} {{fortune.luckyNumbers[1]}}</text>
+      </view>
+      <view class="lucky-item">
+        <text class="lucky-label">🎨 幸运颜色</text>
+        <text class="lucky-val">{{fortune.luckyColor}}</text>
+      </view>
+      <view class="lucky-item">
+        <text class="lucky-label">🧭 幸运方位</text>
+        <text class="lucky-val">{{fortune.luckyDirection}}</text>
+      </view>
+      <view class="lucky-item">
+        <text class="lucky-label">💞 速配星座</text>
+        <text class="lucky-val">{{zodiacList[fortune.matchZodiac].name}}</text>
+      </view>
+    </view>
+
+    <!-- 宜忌 -->
+    <view class="yiji-card">
+      <view class="yiji-col">
+        <text class="yiji-title">✅ 宜</text>
+        <view class="yiji-tags">
+          <text class="yiji-tag yi" wx:for="{{fortune.yi}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+      <view class="yiji-divider"></view>
+      <view class="yiji-col">
+        <text class="yiji-title">❌ 忌</text>
+        <view class="yiji-tags">
+          <text class="yiji-tag ji" wx:for="{{fortune.ji}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 运势详解 -->
+    <view class="detail-card">
+      <text class="detail-title">✨ 综合运势</text>
+      <text class="detail-text">{{fortune.overallText}}</text>
+    </view>
+    <view class="detail-card love-card">
+      <text class="detail-title">💕 感情运势</text>
+      <text class="detail-text">{{fortune.loveText}}</text>
+    </view>
+    <view class="detail-card career-card">
+      <text class="detail-title">💼 事业运势</text>
+      <text class="detail-text">{{fortune.careerText}}</text>
+    </view>
+    <view class="detail-card wealth-card">
+      <text class="detail-title">💰 财运提示</text>
+      <text class="detail-text">{{fortune.wealthText}}</text>
+    </view>
+    <view class="detail-card health-card">
+      <text class="detail-title">💪 健康指南</text>
+      <text class="detail-text">{{fortune.healthText}}</text>
+    </view>
+
+    <!-- 今日提醒 -->
+    <view class="tip-card">
+      <text class="tip-icon">💡</text>
+      <view class="tip-content">
+        <text class="tip-title">今日提醒</text>
+        <text class="tip-text">{{fortune.tip}}</text>
+      </view>
+    </view>
+  </view>
+</view>

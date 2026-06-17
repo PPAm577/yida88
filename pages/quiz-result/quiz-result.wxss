@@ -1,0 +1,8 @@
+.page { min-height: 100vh; background: #0c0a1a; display: flex; flex-direction: column; align-items: center; padding: 60rpx 30rpx; }
+.result-card { background: rgba(255,255,255,0.04); border-radius: 30rpx; padding: 50rpx 40rpx; text-align: center; border: 1rpx solid rgba(155,93,255,0.12); width: 100%; margin-bottom: 40rpx; }
+.result-emoji { display: block; font-size: 100rpx; margin-bottom: 20rpx; }
+.result-type { display: block; font-size: 24rpx; color: #b8a9ff; background: rgba(155,93,255,0.15); padding: 6rpx 24rpx; border-radius: 20rpx; display: inline-block; margin-bottom: 16rpx; }
+.result-title { display: block; font-size: 40rpx; color: #d4c5ff; font-weight: bold; margin-bottom: 20rpx; }
+.result-desc { display: block; font-size: 28rpx; color: rgba(255,255,255,0.6); line-height: 1.8; }
+.btn-share { width: 100%; background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; border-radius: 40rpx; font-size: 30rpx; font-weight: bold; border: none; margin-bottom: 16rpx; }
+.btn-back { width: 100%; background: transparent; color: rgba(255,255,255,0.4); border: 1rpx solid rgba(255,255,255,0.15); border-radius: 40rpx; font-size: 28rpx; }

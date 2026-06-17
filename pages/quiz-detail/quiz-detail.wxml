@@ -1,0 +1,29 @@
+<view class="page">
+  <!-- 进度 -->
+  <view class="progress-bar">
+    <view class="progress-fill" style="width:{{(currentQ+1)/quiz.questions.length*100}}%"></view>
+  </view>
+  <text class="progress-text">{{currentQ + 1}} / {{quiz.questions.length}}</text>
+
+  <!-- 题目 -->
+  <view class="question-card">
+    <text class="question-text">{{quiz.questions[currentQ].q}}</text>
+    <view class="options">
+      <view class="option {{answers[currentQ] === 0 ? 'selected' : ''}}" bindtap="choose" data-val="0">
+        <text class="option-label">A</text>
+        <text class="option-text">{{quiz.questions[currentQ].opts[0]}}</text>
+      </view>
+      <view class="option {{answers[currentQ] === 1 ? 'selected' : ''}}" bindtap="choose" data-val="1">
+        <text class="option-label">B</text>
+        <text class="option-text">{{quiz.questions[currentQ].opts[1]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 导航 -->
+  <view class="nav-row">
+    <button class="nav-btn" bindtap="prev" disabled="{{currentQ === 0}}">上一题</button>
+    <button class="nav-btn primary" wx:if="{{currentQ < quiz.questions.length - 1}}" bindtap="next">下一题</button>
+    <button class="nav-btn primary" wx:if="{{currentQ === quiz.questions.length - 1}}" bindtap="submit" disabled="{{answers.length < quiz.questions.length}}">查看结果</button>
+  </view>
+</view>

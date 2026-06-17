@@ -1,0 +1,50 @@
+.page { min-height: 100vh; background: #0c0a1a; padding: 30rpx; padding-bottom: 120rpx; }
+
+/* 话题选择 */
+.topic-title { display: block; font-size: 36rpx; color: #d4c5ff; font-weight: bold; margin-bottom: 30rpx; text-align: center; }
+.topic-list { display: flex; flex-wrap: wrap; gap: 20rpx; margin-bottom: 40rpx; }
+.topic-card { width: calc(50% - 10rpx); background: rgba(255,255,255,0.04); border-radius: 20rpx; padding: 30rpx 20rpx; text-align: center; border: 1rpx solid rgba(155,93,255,0.08); }
+.topic-card.active { border-color: rgba(155,93,255,0.5); background: rgba(155,93,255,0.1); }
+.topic-emoji { display: block; font-size: 48rpx; margin-bottom: 10rpx; }
+.topic-name { display: block; font-size: 30rpx; color: #d4c5ff; font-weight: bold; margin-bottom: 6rpx; }
+.topic-desc { display: block; font-size: 22rpx; color: rgba(255,255,255,0.3); }
+.btn-draw { background: linear-gradient(135deg, #7c3aed, #a855f7); color: #fff; border-radius: 40rpx; font-size: 32rpx; font-weight: bold; border: none; }
+.btn-draw[disabled] { opacity: 0.4; }
+
+/* 抽牌动画 */
+.draw-section { display: flex; flex-direction: column; align-items: center; padding-top: 150rpx; }
+.draw-text { font-size: 28rpx; color: rgba(255,255,255,0.4); margin-bottom: 40rpx; }
+.cards-spread { display: flex; gap: 20rpx; }
+.card-flip { width: 140rpx; height: 210rpx; background: linear-gradient(135deg, #1a1040, #2d1b69); border-radius: 12rpx; border: 1rpx solid rgba(155,93,255,0.3); }
+.flip-1 { animation: cardAnim 1.2s ease-in-out infinite; }
+.flip-2 { animation: cardAnim 1.2s ease-in-out 0.2s infinite; }
+.flip-3 { animation: cardAnim 1.2s ease-in-out 0.4s infinite; }
+@keyframes cardAnim {
+  0%, 100% { transform: rotateY(0) scale(1); }
+  50% { transform: rotateY(180deg) scale(1.05); }
+}
+
+/* 结果 */
+.result-topic { display: block; text-align: center; font-size: 36rpx; color: #d4c5ff; font-weight: bold; margin-bottom: 30rpx; }
+.cards-row { display: flex; justify-content: center; gap: 20rpx; margin-bottom: 30rpx; }
+.tarot-card { width: 180rpx; }
+.card-inner { background: linear-gradient(135deg, #1a1040, #2d1b69); border-radius: 16rpx; padding: 20rpx 10rpx; text-align: center; border: 1rpx solid rgba(155,93,255,0.3); }
+.card-inner.reversed { border-color: rgba(232,89,122,0.4); }
+.card-pos { display: block; font-size: 20rpx; color: rgba(255,255,255,0.35); margin-bottom: 8rpx; }
+.card-name { display: block; font-size: 28rpx; color: #d4c5ff; font-weight: bold; margin-bottom: 6rpx; }
+.card-status { display: block; font-size: 22rpx; color: rgba(255,255,255,0.4); }
+
+.card-detail { background: rgba(255,255,255,0.04); border-radius: 20rpx; padding: 28rpx; margin-bottom: 20rpx; border: 1rpx solid rgba(155,93,255,0.08); }
+.detail-header { display: flex; align-items: center; margin-bottom: 14rpx; }
+.detail-pos { font-size: 24rpx; color: #b8a9ff; background: rgba(155,93,255,0.15); padding: 4rpx 16rpx; border-radius: 20rpx; margin-right: 12rpx; }
+.detail-name { font-size: 28rpx; color: #d4c5ff; font-weight: bold; }
+.detail-mean { display: block; font-size: 26rpx; color: rgba(255,255,255,0.6); line-height: 1.7; margin-bottom: 14rpx; }
+.detail-advice { background: rgba(155,93,255,0.06); border-radius: 12rpx; padding: 16rpx; }
+.advice-label { display: block; font-size: 22rpx; color: #b8a9ff; margin-bottom: 6rpx; }
+.advice-text { display: block; font-size: 24rpx; color: rgba(255,255,255,0.5); }
+
+.summary-card { background: rgba(155,93,255,0.08); border-radius: 20rpx; padding: 28rpx; margin-bottom: 20rpx; border: 1rpx solid rgba(155,93,255,0.15); }
+.summary-title { display: block; font-size: 28rpx; color: #b8a9ff; font-weight: bold; margin-bottom: 14rpx; }
+.summary-text { display: block; font-size: 26rpx; color: rgba(255,255,255,0.65); line-height: 1.8; }
+
+.btn-redo { background: transparent; color: rgba(255,255,255,0.4); border: 1rpx solid rgba(255,255,255,0.15); border-radius: 40rpx; font-size: 28rpx; margin-top: 20rpx; }

@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/fortune/fortune",
+    "pages/astro/astro",
+    "pages/tarot/tarot",
+    "pages/quiz/quiz",
+    "pages/quiz-detail/quiz-detail",
+    "pages/quiz-result/quiz-result"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#0c0a1a",
+    "navigationBarTitleText": "测测",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#0c0a1a"
+  },
+  "tabBar": {
+    "color": "#6c63a0",
+    "selectedColor": "#b8a9ff",
+    "backgroundColor": "#0c0a1a",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/fortune/fortune", "text": "运势", "iconPath": "images/fortune.png", "selectedIconPath": "images/fortune_active.png" },
+      { "pagePath": "pages/astro/astro", "text": "星盘", "iconPath": "images/astro.png", "selectedIconPath": "images/astro_active.png" },
+      { "pagePath": "pages/tarot/tarot", "text": "塔罗", "iconPath": "images/tarot.png", "selectedIconPath": "images/tarot_active.png" },
+      { "pagePath": "pages/quiz/quiz", "text": "测测", "iconPath": "images/quiz.png", "selectedIconPath": "images/quiz_active.png" }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

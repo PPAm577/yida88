@@ -1,0 +1,13 @@
+<view class="page">
+  <text class="page-title">🧪 趣味测试</text>
+  <view class="quiz-list">
+    <view class="quiz-card" wx:for="{{quizList}}" wx:key="id" bindtap="goQuiz" data-id="{{item.id}}">
+      <view class="quiz-cover">{{item.cover}}</view>
+      <view class="quiz-info">
+        <text class="quiz-title">{{item.title}}</text>
+        <text class="quiz-desc">{{item.desc}}</text>
+        <text class="quiz-count">{{item.questions.length}}题</text>
+      </view>
+    </view>
+  </view>
+</view>
